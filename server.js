@@ -39,7 +39,7 @@ app.use('/', authRouter);
 app.use('/', competeRouter);
 
 app.get('/', (req, res) => {
-  res.render('home', { title: 'KinetiQ' });
+  res.render('landing', { title: 'KinetiQ' });
 });
 
 app.get('/signup', (req, res) => {
