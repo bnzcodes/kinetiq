@@ -1,4 +1,4 @@
-import { session } from 'express-session';
+import session from 'express-session';
 import db from './db.js';
 
 db.exec(`
