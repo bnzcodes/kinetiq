@@ -1,19 +1,25 @@
 <%- include('partials/header', { title: title }) %>
 
-<h1>Timed Competition</h1>
-<p class="muted">Answer as many questions as you can. You have <strong><%= limitSeconds %></strong> seconds. The clock starts when you begin.</p>
+<div class="app-layout">
+  <%- include('partials/sidebar', { active: 'competition' }) %>
 
-<div class="card">
-  <ul class="rules">
-    <li>10 questions across Math, Physics, and Science.</li>
-    <li>Answers are graded automatically when time runs out or you submit.</li>
-    <li>Your best score appears on the leaderboard.</li>
-  </ul>
-  <form method="post" action="/compete/start">
-    <button type="submit" class="btn">Start competition</button>
-  </form>
+  <div class="content">
+    <h1>Timed Competition</h1>
+    <p class="muted">Answer as many questions as you can. You have <strong><%= limitSeconds %></strong> seconds. The clock starts when you begin.</p>
+
+    <div class="card">
+      <ul class="rules">
+        <li>10 questions across Math, Physics, and Science.</li>
+        <li>Answers are graded automatically when time runs out or you submit.</li>
+        <li>Your best score appears on the leaderboard.</li>
+      </ul>
+      <form method="post" action="/compete/start">
+        <button type="submit" class="btn">Start competition</button>
+      </form>
+    </div>
+
+    <p class="alt"><a href="/leaderboard">View the leaderboard</a>.</p>
+  </div>
 </div>
-
-<p class="alt"><a href="/leaderboard">View the leaderboard</a>.</p>
 
 <%- include('partials/footer') %>

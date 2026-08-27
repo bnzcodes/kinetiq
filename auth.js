@@ -66,7 +66,7 @@ router.post('/login', async (req, res) => {
     return res.status(403).render('login', { error: 'Please verify your email before logging in.', values: { username } });
 
   req.session.userId = user.id;
-  res.redirect('/dashboard');
+  res.redirect('/home');
 });
 
 router.post('/logout', (req, res) => {

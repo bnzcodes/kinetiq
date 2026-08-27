@@ -1,18 +1,36 @@
 <%- include('partials/header', { title: 'Home' }) %>
 
-<section class="hero">
-  <h1>Welcome to KinetiQ</h1>
-  <p>A small demo site with real account registration, password authentication, and email verification.</p>
-  <% if (!locals.user) { %>
-    <div class="actions">
-      <a href="/signup" class="btn">Create an account</a>
-      <a href="/login" class="btn ghost">Log in</a>
+<div class="app-layout">
+  <%- include('partials/sidebar', { active: 'home' }) %>
+
+  <div class="content">
+    <h1>Welcome back, <%= user.username %></h1>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="label">Rank</div>
+        <div class="value"><%= stat.rank %></div>
+      </div>
+      <div class="stat">
+        <div class="label">Best Score</div>
+        <div class="value"><%= stat.best %></div>
+      </div>
+      <div class="stat">
+        <div class="label">Competitions</div>
+        <div class="value"><%= stat.played %></div>
+      </div>
     </div>
-  <% } else { %>
-    <div class="actions">
-      <a href="/dashboard" class="btn">Go to dashboard</a>
+
+    <div class="card">
+      <h2>Quick actions</h2>
+      <p class="muted">Jump into a timed competition or review your standing on the leaderboard.</p>
+      <div class="actions">
+        <a href="/compete" class="btn">Start Competition</a>
+        <a href="/leaderboard" class="btn ghost">View Rankings</a>
+        <a href="/profile" class="btn ghost">Edit Profile</a>
+      </div>
     </div>
-  <% } %>
-</section>
+  </div>
+</div>
 
 <%- include('partials/footer') %>

@@ -15,13 +15,7 @@
       </a>
     </div>
     <nav>
-      <% if (locals.user) { %>
-        <a href="/dashboard">Dashboard</a>
-        <a href="/compete">Compete</a>
-        <a href="/leaderboard">Leaderboard</a>
-        <a href="/profile">Profile</a>
-        <form action="/logout" method="post" class="inline"><button class="link" type="submit">Log out</button></form>
-      <% } else { %>
+      <% if (!locals.user) { %>
         <a href="/login">Log in</a>
         <a href="/signup" class="btn">Sign up</a>
       <% } %>

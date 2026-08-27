@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import authRouter from './auth.js';
 import competeRouter from './compete.js';
 import { requireAuth } from './middleware.js';
-import { getUserById, getUserByUsername, getUserByEmail, updateUser } from './db.js';
+import { getUserById, getUserByUsername, getUserByEmail, updateUser, getResultsByUser, getLeaderboard } from './db.js';
 import createSessionStore from './session-store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -52,9 +52,20 @@ app.get('/login', (req, res) => {
   res.render('login', { error: null, values: {} });
 });
 
-app.get('/dashboard', requireAuth, (req, res) => {
-  res.render('dashboard', { title: 'Dashboard', user: req.user });
+app.get('/home', requireAuth, (req, res) => {
+  const results = getResultsByUser(req.user.id);
+  const best = results.reduce((m, r) => Math.max(m, r.score), 0);
+  const board = getLeaderboard();
+  const rankIdx = board.findIndex((r) => r.username === req.user.username);
+  const rank = rankIdx >= 0 ? rankIdx + 1 : '-';
+  res.render('home', {
+    title: 'Home',
+    user: req.user,
+    stat: { rank, best, played: results.length },
+  });
 });
+
+app.get('/dashboard', requireAuth, (req, res) => res.redirect('/home'));
 
 app.get('/profile', requireAuth, (req, res) => {
   res.render('profile', { title: 'Profile', user: req.user, errors: [], message: null, values: {} });

@@ -153,4 +153,13 @@ function ensureTestUser() {
 seedQuestions();
 ensureTestUser();
 
+export function getResultsByUser(userId) {
+  return db
+    .prepare(
+      `SELECT score, total, duration_ms, timed_out, created_at
+       FROM results WHERE user_id = ? ORDER BY created_at DESC`
+    )
+    .all(userId);
+}
+
 export default db;

@@ -40,7 +40,7 @@ nav { display: flex; align-items: center; gap: 14px; }
 nav a { color: var(--muted); text-decoration: none; font-weight: 600; }
 nav a:hover { color: var(--text); }
 
-.container { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+.container { max-width: 1040px; margin: 0 auto; padding: 40px 24px; }
 
 .hero { text-align: center; padding: 60px 0; }
 .hero h1 { font-size: 44px; margin: 0 0 12px;
@@ -126,4 +126,29 @@ nav a:hover { color: var(--text); }
 .board th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
 .board tr.me { background: rgba(0, 184, 217, 0.12); }
 .board td:first-child, .board th:first-child { width: 48px; color: var(--muted); }
+
+.app-layout { display: flex; gap: 24px; align-items: flex-start; }
+.sidebar {
+  width: 220px; flex: 0 0 220px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 14px; position: sticky; top: 84px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.side-nav { display: flex; flex-direction: column; gap: 4px; }
+.side-nav a {
+  padding: 10px 12px; border-radius: 10px; color: var(--muted);
+  text-decoration: none; font-weight: 600;
+}
+.side-nav a:hover { background: rgba(0, 184, 217, 0.10); color: var(--text); }
+.side-nav a.active { background: var(--accent); color: #fff; }
+.side-logout { margin-top: auto; padding-top: 12px; text-align: left; }
+.content { flex: 1; min-width: 0; }
+
+.stats { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+.stat {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 14px; padding: 18px 22px; min-width: 150px;
+}
+.stat .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
+.stat .value { font-size: 30px; font-weight: 800; margin-top: 6px; }
 

@@ -1,0 +1,12 @@
+<aside class="sidebar">
+  <nav class="side-nav">
+    <a href="/home" class="<%= active === 'home' ? 'active' : '' %>">Home</a>
+    <a href="/courses" class="<%= active === 'courses' ? 'active' : '' %>">Courses</a>
+    <a href="/compete" class="<%= active === 'competition' ? 'active' : '' %>">Competition</a>
+    <a href="/problems" class="<%= active === 'problems' ? 'active' : '' %>">Problems</a>
+    <a href="/leaderboard" class="<%= active === 'rankings' ? 'active' : '' %>">Rankings</a>
+  </nav>
+  <form action="/logout" method="post" class="side-logout">
+    <button class="link" type="submit">Log out</button>
+  </form>
+</aside>

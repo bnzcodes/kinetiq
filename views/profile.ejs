@@ -1,26 +1,32 @@
 <%- include('partials/header', { title: title }) %>
 
-<h1>Your profile</h1>
+<div class="app-layout">
+  <%- include('partials/sidebar', { active: '' }) %>
 
-<% if (errors && errors.length) { %>
-  <ul class="errors">
-    <% errors.forEach(function(e){ %><li><%= e %></li><% }) %>
-  </ul>
-<% } %>
-<% if (message) { %><p class="success"><%= message %></p><% } %>
+  <div class="content">
+    <h1>Your profile</h1>
 
-<form method="post" action="/profile" class="form">
-  <label>
-    Username
-    <input name="username" value="<%= (values && values.username) || user.username %>" required minlength="3" />
-  </label>
-  <label>
-    Email
-    <input type="email" name="email" value="<%= (values && values.email) || user.email %>" required />
-  </label>
-  <button type="submit" class="btn">Save changes</button>
-</form>
+    <% if (errors && errors.length) { %>
+      <ul class="errors">
+        <% errors.forEach(function(e){ %><li><%= e %></li><% }) %>
+      </ul>
+    <% } %>
+    <% if (message) { %><p class="success"><%= message %></p><% } %>
 
-<p class="alt">Verification status: <%= user.verified ? 'Verified' : 'Not verified' %>.</p>
+    <form method="post" action="/profile" class="form">
+      <label>
+        Username
+        <input name="username" value="<%= (values && values.username) || user.username %>" required minlength="3" />
+      </label>
+      <label>
+        Email
+        <input type="email" name="email" value="<%= (values && values.email) || user.email %>" required />
+      </label>
+      <button type="submit" class="btn">Save changes</button>
+    </form>
+
+    <p class="alt">Verification status: <%= user.verified ? 'Verified' : 'Not verified' %>.</p>
+  </div>
+</div>
 
 <%- include('partials/footer') %>
