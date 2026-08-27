@@ -7,7 +7,7 @@ import authRouter from './auth.js';
 import competeRouter from './compete.js';
 import { requireAuth } from './middleware.js';
 import { getUserById, getUserByUsername, getUserByEmail, updateUser } from './db.js';
-import { createSessionStore } from './session-store.js';
+import createSessionStore from './session-store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
