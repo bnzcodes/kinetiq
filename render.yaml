@@ -16,13 +16,11 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "24"
-      - key: PORT
-        value: "10000"
       - key: SESSION_SECRET
         generateValue: true
       - key: APP_URL
-        sync: false # set this manually to your deployed URL, e.g. https://kinetiq.onrender.com
+        value: "https://kinetiq-np4a.onrender.com"
 
-# Note: email verification works in dev mode (link printed to logs) until you
-# add SMTP_* env vars. To enable real email, add these env vars in the dashboard:
-#   SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM
+# Note: email verification works in dev mode (link printed to Render logs)
+# until you add SMTP_* env vars. To enable real email, add these in the
+# dashboard: SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM
