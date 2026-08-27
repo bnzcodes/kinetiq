@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import crypto from 'node:crypto';
+import bcrypt from 'bcryptjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -137,6 +138,19 @@ export function getLeaderboard() {
   return board;
 }
 
+function ensureTestUser() {
+  const username = 'test';
+  const existing = db.prepare('SELECT id FROM users WHERE username = ?').get(username);
+  if (existing) return;
+  const passwordHash = bcrypt.hashSync('test', 10);
+  db.prepare(
+    `INSERT INTO users (username, email, password_hash, verified, verification_token)
+     VALUES (?, ?, ?, 1, NULL)`
+  ).run(username, 'test@kinetiq.local', passwordHash);
+  console.log('Ensured test account exists (username: test, password: test).');
+}
+
 seedQuestions();
+ensureTestUser();
 
 export default db;
