@@ -1,12 +1,13 @@
 :root {
-  --bg: #0f1220;
-  --panel: #1a1f35;
-  --accent: #6c8cff;
-  --accent-2: #8a5cff;
-  --text: #e8ecff;
-  --muted: #9aa3c7;
-  --error: #ff7a7a;
-  --success: #6ee7a0;
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --accent: #4c6ef5;
+  --accent-2: #7048e8;
+  --text: #1a1f35;
+  --muted: #5b6478;
+  --error: #d92d20;
+  --success: #1a8a4f;
+  --border: rgba(0, 0, 0, 0.10);
 }
 
 * { box-sizing: border-box; }
@@ -14,7 +15,7 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  background: radial-gradient(1200px 600px at 80% -10%, #232a4d 0%, var(--bg) 55%);
+  background: radial-gradient(1200px 600px at 80% -10%, #eef1ff 0%, var(--bg) 55%);
   color: var(--text);
   min-height: 100vh;
 }
@@ -24,7 +25,7 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 14px 24px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border);
   backdrop-filter: blur(8px);
 }
 
@@ -61,12 +62,12 @@ nav a:hover { color: var(--text); }
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 .btn:hover { filter: brightness(1.08); }
-.btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(0,0,0,0.2); }
 
 .form { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
 .form input {
-  padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15);
+  padding: 11px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.15);
   background: var(--panel); color: var(--text); font-size: 15px;
 }
 .form input:focus { outline: 2px solid var(--accent); }
@@ -77,7 +78,7 @@ nav a:hover { color: var(--text); }
 .error { color: var(--error); font-weight: 600; }
 .success { color: var(--success); font-weight: 600; }
 
-.card { background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+.card { background: var(--panel); border: 1px solid var(--border);
   border-radius: 14px; padding: 20px 24px; }
 
 .alt { color: var(--muted); margin-top: 18px; }
@@ -93,19 +94,19 @@ nav a:hover { color: var(--text); }
 
 .timer-bar {
   display: flex; align-items: baseline; gap: 10px;
-  background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--panel); border: 1px solid var(--border);
   border-radius: 14px; padding: 14px 20px; margin-bottom: 24px;
 }
 .timer { font-size: 34px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
 
 .question {
-  background: var(--panel); border: 1px solid rgba(255,255,255,0.08);
+  background: var(--panel); border: 1px solid var(--border);
   border-radius: 12px; padding: 16px 18px; margin-bottom: 14px;
 }
 .qprompt { margin: 8px 0 10px; font-size: 17px; }
 .question input {
   width: 100%; padding: 10px 12px; border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.15); background: #11152a; color: var(--text); font-size: 15px;
+  border: 1px solid rgba(0,0,0,0.15); background: #ffffff; color: var(--text); font-size: 15px;
 }
 .question input:focus { outline: 2px solid var(--accent); }
 .tag {
@@ -120,7 +121,7 @@ nav a:hover { color: var(--text); }
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .board { width: 100%; border-collapse: collapse; margin-top: 8px; }
-.board th, .board td { text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.board th, .board td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
 .board th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
 .board tr.me { background: rgba(108,140,255,0.12); }
 .board td:first-child, .board th:first-child { width: 48px; color: var(--muted); }
