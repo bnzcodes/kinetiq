@@ -32,18 +32,24 @@ export async function sendVerificationEmail(email, token, origin) {
   const transporter = await getTransporter();
 
   if (!transporter) {
-    console.log(`\n[DEV] Verification email for ${email}\n      Link: ${url}\n`);
+    console.log(`[mail] DEV MODE — SMTP_HOST not set, no email sent. Link: ${url}`);
     return { dev: true, url };
   }
 
-  await transporter.sendMail({
-    from: FROM_ADDRESS,
-    to: email,
-    subject: 'Verify your KinetiQ account',
-    text: `Welcome to KinetiQ! Confirm your email by opening this link: ${url}`,
-    html: `<p>Welcome to KinetiQ!</p><p>Confirm your email by clicking <a href="${url}">this link</a>.</p>`,
-  });
-  return { dev: false, url };
+  try {
+    await transporter.sendMail({
+      from: FROM_ADDRESS,
+      to: email,
+      subject: 'Verify your KinetiQ account',
+      text: `Welcome to KinetiQ! Confirm your email by opening this link: ${url}`,
+      html: `<p>Welcome to KinetiQ!</p><p>Confirm your email by clicking <a href="${url}">this link</a>.</p>`,
+    });
+    console.log(`[mail] Sent successfully to ${email}`);
+    return { dev: false, url };
+  } catch (err) {
+    console.error(`[mail] FAILED to send to ${email}:`, err);
+    throw err;
+  }
 }
 
 export function randomToken() {
