@@ -1,12 +1,12 @@
 :root {
   --bg: #ffffff;
   --panel: #ffffff;
-  --accent: #4c6ef5;
-  --accent-2: #7048e8;
+  --accent: #00b8d9;
+  --accent-2: #0097b2;
   --text: #1a1f35;
   --muted: #5b6478;
-  --error: #d92d20;
-  --success: #1a8a4f;
+  --error: #f23635;
+  --success: #7dda55;
   --border: rgba(0, 0, 0, 0.10);
 }
 
@@ -58,11 +58,12 @@ nav a:hover { color: var(--text); }
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
-  color: #0b0e1a;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  background: var(--accent);
 }
-.btn:hover { filter: brightness(1.08); }
-.btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(0,0,0,0.2); }
+.btn:hover { background: var(--accent-2); }
+.btn.ghost { background: #0b0e1a; color: #ffffff; border: 1px solid rgba(0, 184, 217, 0.45); }
+.btn.ghost:hover { border-color: var(--accent); }
 
 .form { display: flex; flex-direction: column; gap: 16px; max-width: 420px; }
 .form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
@@ -73,7 +74,7 @@ nav a:hover { color: var(--text); }
 .form input:focus { outline: 2px solid var(--accent); }
 .form small { color: var(--muted); font-weight: 400; }
 
-.errors { background: rgba(255,122,122,0.12); border: 1px solid rgba(255,122,122,0.4);
+.errors { background: rgba(242,54,53,0.12); border: 1px solid rgba(242,54,53,0.4);
   padding: 10px 14px; border-radius: 10px; color: var(--error); }
 .error { color: var(--error); font-weight: 600; }
 .success { color: var(--success); font-weight: 600; }
@@ -112,7 +113,7 @@ nav a:hover { color: var(--text); }
 .tag {
   display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
   padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
-  background: rgba(108,140,255,0.18); color: var(--accent);
+  background: rgba(0, 184, 217, 0.15); color: var(--accent);
 }
 
 .card.center { text-align: center; }
@@ -123,6 +124,6 @@ nav a:hover { color: var(--text); }
 .board { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .board th, .board td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
 .board th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; }
-.board tr.me { background: rgba(108,140,255,0.12); }
+.board tr.me { background: rgba(0, 184, 217, 0.12); }
 .board td:first-child, .board th:first-child { width: 48px; color: var(--muted); }
 
