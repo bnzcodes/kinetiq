@@ -28,6 +28,7 @@ export function buildVerificationUrl(token, origin) {
 
 export async function sendVerificationEmail(email, token, origin) {
   const url = buildVerificationUrl(token, origin);
+  console.log(`[mail] Sending verification email to: ${email}`);
   const transporter = await getTransporter();
 
   if (!transporter) {
