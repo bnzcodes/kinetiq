@@ -8,7 +8,12 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">KinetiQ</div>
+    <div class="brand">
+      <a href="/" class="brand-link">
+        <img src="/logo.png" alt="KinetiQ" class="logo" />
+        <span>KinetiQ</span>
+      </a>
+    </div>
     <nav>
       <% if (locals.user) { %>
         <a href="/dashboard">Dashboard</a>
