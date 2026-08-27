@@ -7,6 +7,7 @@ import authRouter from './auth.js';
 import competeRouter from './compete.js';
 import { requireAuth } from './middleware.js';
 import { getUserById, getUserByUsername, getUserByEmail, updateUser } from './db.js';
+import { createSessionStore } from './session-store.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -24,6 +25,7 @@ app.use(
     secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
     resave: false,
     saveUninitialized: false,
+    store: createSessionStore(),
     cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 },
   })
 );
