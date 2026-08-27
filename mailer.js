@@ -8,6 +8,9 @@ const GMAIL_CLIENT_ID = process.env.GMAIL_CLIENT_ID;
 const GMAIL_CLIENT_SECRET = process.env.GMAIL_CLIENT_SECRET;
 const GMAIL_REFRESH_TOKEN = process.env.GMAIL_REFRESH_TOKEN;
 
+let cachedAccessToken = null;
+let tokenExpiresAt = 0;
+
 let transporterPromise = null;
 function getTransporter() {
   if (!process.env.SMTP_HOST) return Promise.resolve(null);
@@ -35,6 +38,10 @@ export function buildVerificationUrl(token, origin) {
 }
 
 async function getGmailAccessToken() {
+  const now = Date.now();
+  if (cachedAccessToken && now < tokenExpiresAt - 5 * 60 * 1000) {
+    return cachedAccessToken;
+  }
   const res = await fetch('https://oauth2.googleapis.com/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -47,7 +54,10 @@ async function getGmailAccessToken() {
   });
   const data = await res.json();
   if (!res.ok) throw new Error(`OAuth token error: ${JSON.stringify(data)}`);
-  return data.access_token;
+  cachedAccessToken = data.access_token;
+  const expiresIn = Number(data.expires_in) || 3600;
+  tokenExpiresAt = Date.now() + expiresIn * 1000;
+  return cachedAccessToken;
 }
 
 function buildRawMessage({ from, to, subject, text, html }) {
