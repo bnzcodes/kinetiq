@@ -1,0 +1,22 @@
+{
+  "name": "KinetiQ",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "KinetiQ web", "onAutoForward": "openPreview" }
+  },
+  "postCreateCommand": "npm install",
+  "postStartCommand": "npm start",
+  "customizations": {
+    "codespaces": {
+      "forwardPorts": [3000],
+      "ports": {
+        "3000": "public"
+      }
+    }
+  },
+  "remoteEnv": {
+    "SESSION_SECRET": "change-me-in-codespace",
+    "DB_PATH": "${localWorkspaceFolder}/data.db"
+  }
+}

@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1>Leaderboard</h1>
+<p class="muted">Ranked by highest score, then fastest time.</p>
+
+<% if (board.length === 0) { %>
+  <div class="card"><p>No results yet. Be the first to <a href="/compete">compete</a>!</p></div>
+<% } else { %>
+  <table class="board">
+    <thead>
+      <tr><th>#</th><th>User</th><th>Score</th><th>Time</th><th></th></tr>
+    </thead>
+    <tbody>
+      <% board.forEach(function(row, i){ %>
+        <tr class="<%= row.username === currentUser ? 'me' : '' %>">
+          <td><%= i + 1 %></td>
+          <td><%= row.username %><%= row.username === currentUser ? ' (you)' : '' %></td>
+          <td><%= row.score %></td>
+          <td><%= Math.round(row.duration_ms / 1000) %>s</td>
+          <td><%= row.timed_out ? '⏱ timed out' : '' %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<p class="alt"><a href="/compete">Start a competition</a>.</p>
+
+<%- include('partials/footer') %>

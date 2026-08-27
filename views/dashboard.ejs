@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1>Dashboard</h1>
+
+<div class="card">
+  <p>You are logged in as <strong><%= user.username %></strong>.</p>
+  <p>Email: <%= user.email %></p>
+  <p>Status: <%= user.verified ? 'Verified' : 'Not verified' %></p>
+</div>
+
+<p class="alt"><a href="/profile">Edit your profile</a>.</p>
+
+<%- include('partials/footer') %>

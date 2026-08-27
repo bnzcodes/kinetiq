@@ -1,0 +1,18 @@
+<%- include('partials/header', { title: 'Home' }) %>
+
+<section class="hero">
+  <h1>Welcome to KinetiQ</h1>
+  <p>A small demo site with real account registration, password authentication, and email verification.</p>
+  <% if (!locals.user) { %>
+    <div class="actions">
+      <a href="/signup" class="btn">Create an account</a>
+      <a href="/login" class="btn ghost">Log in</a>
+    </div>
+  <% } else { %>
+    <div class="actions">
+      <a href="/dashboard" class="btn">Go to dashboard</a>
+    </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,50 @@
+import crypto from 'node:crypto';
+
+const APP_URL = process.env.APP_URL || 'http://localhost:3000';
+const FROM_ADDRESS = process.env.MAIL_FROM || 'no-reply@kinetiq.local';
+
+let transporterPromise = null;
+function getTransporter() {
+  if (!process.env.SMTP_HOST) return Promise.resolve(null);
+  if (!transporterPromise) {
+    transporterPromise = import('nodemailer').then((m) =>
+      m.createTransport({
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: process.env.SMTP_SECURE === 'true',
+        auth: process.env.SMTP_USER
+          ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS }
+          : undefined,
+      })
+    );
+  }
+  return transporterPromise;
+}
+
+export function buildVerificationUrl(token, origin) {
+  const base = origin || APP_URL;
+  return `${base}/verify?token=${encodeURIComponent(token)}`;
+}
+
+export async function sendVerificationEmail(email, token, origin) {
+  const url = buildVerificationUrl(token, origin);
+  const transporter = await getTransporter();
+
+  if (!transporter) {
+    console.log(`\n[DEV] Verification email for ${email}\n      Link: ${url}\n`);
+    return { dev: true, url };
+  }
+
+  await transporter.sendMail({
+    from: FROM_ADDRESS,
+    to: email,
+    subject: 'Verify your KinetiQ account',
+    text: `Welcome to KinetiQ! Confirm your email by opening this link: ${url}`,
+    html: `<p>Welcome to KinetiQ!</p><p>Confirm your email by clicking <a href="${url}">this link</a>.</p>`,
+  });
+  return { dev: false, url };
+}
+
+export function randomToken() {
+  return crypto.randomBytes(32).toString('hex');
+}

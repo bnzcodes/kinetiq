@@ -1,0 +1,51 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1>Timed Competition</h1>
+
+<div class="timer-bar">
+  <span id="timer" class="timer"><%= limitSeconds %></span>
+  <span class="muted">seconds remaining</span>
+</div>
+
+<form method="post" action="/compete/submit" id="quiz-form">
+  <% questions.forEach(function(q, i){ %>
+    <div class="question">
+      <span class="tag"><%= q.category %></span>
+      <p class="qprompt"><%= i + 1 %>. <%= q.prompt %></p>
+      <input name="q_<%= q.id %>" autocomplete="off" placeholder="Your answer" />
+    </div>
+  <% }) %>
+  <button type="submit" class="btn" id="submit-btn">Submit answers</button>
+</form>
+
+<script>
+  (function () {
+    var limit = <%= limitSeconds %>;
+    var end = Date.now() + limit * 1000;
+    var el = document.getElementById('timer');
+    var form = document.getElementById('quiz-form');
+    var btn = document.getElementById('submit-btn');
+    var done = false;
+
+    function tick() {
+      var remaining = Math.max(0, Math.round((end - Date.now()) / 1000));
+      el.textContent = remaining;
+      if (remaining <= 0 && !done) {
+        done = true;
+        form.submit();
+        return;
+      }
+      if (!done) setTimeout(tick, 250);
+    }
+    tick();
+
+    form.addEventListener('submit', function () {
+      if (done) return;
+      done = true;
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+    });
+  })();
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,31 @@
+# Render blueprint — one-click deploy.
+# Push this repo to GitHub, then in Render: New > Blueprint > connect repo.
+services:
+  - type: web
+    name: kinetiq
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: PORT
+        value: "10000"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: APP_URL
+        sync: false # set this manually to your deployed URL, e.g. https://kinetiq.onrender.com
+      - key: DB_PATH
+        value: "/var/data/data.db"
+    disk:
+      name: kinetiq-data
+      mountPath: /var/data
+      sizeGB: 1
+
+# Note: email verification works in dev mode (link printed to logs) until you
+# add SMTP_* env vars. To enable real email, add these env vars in the dashboard:
+#   SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, MAIL_FROM

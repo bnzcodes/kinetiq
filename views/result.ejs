@@ -1,0 +1,15 @@
+<%- include('partials/header', { title: title }) %>
+
+<h1>Results</h1>
+
+<div class="card center">
+  <% if (timedOut) { %><p class="error">Time expired — your answers were submitted automatically.</p><% } %>
+  <p class="big-score"><%= score %> / <%= total %></p>
+  <p class="muted">Time taken: <%= Math.round(durationMs / 1000) %>s</p>
+  <div class="actions">
+    <a href="/leaderboard" class="btn">See leaderboard</a>
+    <a href="/compete" class="btn ghost">Compete again</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,21 @@
+<%- include('partials/header', { title: 'Log in' }) %>
+
+<h1>Log in</h1>
+
+<% if (error) { %><p class="error"><%= error %></p><% } %>
+
+<form method="post" action="/login" class="form">
+  <label>
+    Username
+    <input name="username" value="<%= (values && values.username) || '' %>" required autofocus />
+  </label>
+  <label>
+    Password
+    <input type="password" name="password" required />
+  </label>
+  <button type="submit" class="btn">Log in</button>
+</form>
+
+<p class="alt">New here? <a href="/signup">Create an account</a>.</p>
+
+<%- include('partials/footer') %>

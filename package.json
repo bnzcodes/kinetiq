@@ -1,0 +1,21 @@
+{
+  "name": "kinetiq-auth",
+  "version": "1.0.0",
+  "description": "Website with account registration, login, and email verification.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "nodemailer": "^9.0.5"
+  }
+}

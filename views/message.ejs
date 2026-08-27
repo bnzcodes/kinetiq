@@ -1,0 +1,9 @@
+<%- include('partials/header', { title: title }) %>
+
+<div class="card">
+  <h1><%= title %></h1>
+  <p><%= message %></p>
+  <% if (locals.cta) { %><a href="<%= locals.cta.href %>" class="btn"><%= locals.cta.label %></a><% } %>
+</div>
+
+<%- include('partials/footer') %>
